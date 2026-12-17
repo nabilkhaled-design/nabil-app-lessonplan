@@ -38,6 +38,7 @@
     </div>
     <div class="row-actions">
       <button class="primary" id="newPlanBtn" type="button" data-i18n="newPlan">New lesson plan</button>
+      <button class="ghost" id="autoBtn" type="button" data-i18n="autoTitle">Write one for me</button>
       <button class="ghost" id="importBtn" type="button" data-i18n="restore">Restore backup</button>
       <input type="file" id="importFile" accept="application/json,.json" hidden>
     </div>
@@ -112,6 +113,61 @@
         <button class="primary big" type="submit" data-i18n="generate">Write the lesson plan</button>
         <p class="hint" data-i18n="generateHint">You can change every word after it is written.</p>
       </div>
+      <p class="switch"><button class="ghost" id="autoFromBuilder" type="button" data-i18n="autoTitle">Write one for me</button></p>
+    </form>
+  </section>
+
+
+  <!-- WRITE ONE FOR ME -->
+  <section id="view-auto" class="view" hidden>
+    <button class="back" id="autoBack" type="button" data-i18n="back">← Back</button>
+    <div class="lede">
+      <h1 data-i18n="autoTitle">Write one for me</h1>
+      <p data-i18n="autoSub">Pick a level and let the app write a complete lesson plan. Surprise me picks the topic and the lesson type.</p>
+    </div>
+    <form id="autoForm" class="form" autocomplete="off">
+      <fieldset class="card">
+        <div class="grid">
+          <label class="f"><span data-i18n="autoLevel">Level</span>
+            <select name="level">
+              <option value="any" data-i18n-opt="anyLevel">Any level</option>
+              <option value="Common Core">Common Core</option>
+              <option value="1st Bac">1st Bac</option>
+              <option value="2nd Bac">2nd Bac</option>
+            </select>
+          </label>
+          <label class="f"><span data-i18n="autoType">Lesson type</span>
+            <select name="type">
+              <option value="any" data-i18n-opt="anyType">Surprise me (type)</option>
+              <option value="vocabulary" data-i18n-opt="tVocabulary">Vocabulary</option>
+              <option value="reading" data-i18n-opt="tReading">Reading</option>
+              <option value="grammar" data-i18n-opt="tGrammar">Grammar</option>
+              <option value="functions" data-i18n-opt="tFunctions">Functions / speaking</option>
+              <option value="listening" data-i18n-opt="tListening">Listening</option>
+              <option value="writing" data-i18n-opt="tWriting">Writing</option>
+              <option value="review" data-i18n-opt="tReview">Review / practice</option>
+            </select>
+          </label>
+          <label class="f"><span data-i18n="autoTopic">Topic</span>
+            <select name="topic">
+              <option value="any" data-i18n-opt="anyTopic">Surprise me (topic)</option>
+              <option value="shopping">Our Shopping Habits — Common Core</option>
+              <option value="food">Food and Health — 1st Bac</option>
+              <option value="sport">Sport and Teamwork — Common Core</option>
+              <option value="media">Media and Screens — 1st Bac</option>
+              <option value="work">Work and Jobs — 1st Bac</option>
+              <option value="environment">The Environment in Our Town — 2nd Bac</option>
+            </select>
+          </label>
+          <label class="f"><span data-i18n="duration">Lesson length (minutes)</span><input name="duration" type="number" min="20" max="180" step="5" inputmode="numeric" value="55"></label>
+          <label class="f"><span data-i18n="classSize">Class size</span><input name="classSize" type="number" min="1" max="80" inputmode="numeric" placeholder="43"></label>
+        </div>
+      </fieldset>
+      <div class="form-foot">
+        <button class="primary big" type="submit" data-i18n="autoWrite">Write it</button>
+        <p class="hint" data-i18n="generateHint">You can change every word after it is written.</p>
+      </div>
+      <p class="switch"><button class="ghost" id="autoFromForm" type="button" data-i18n="newPlan">New lesson plan</button></p>
     </form>
   </section>
 
@@ -143,6 +199,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="bank.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

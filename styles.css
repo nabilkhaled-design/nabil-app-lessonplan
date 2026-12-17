@@ -57,6 +57,7 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
 textarea{resize:vertical;min-height:44px}
 input::placeholder,textarea::placeholder{color:#9aa7a0}
 .form-foot{margin-top:6px;padding-bottom:8px}
+.switch{margin:14px 0 4px;text-align:center}
 .hint{font-size:.82rem;color:var(--muted);text-align:center;margin-top:10px}
 
 /* plan list */
@@ -103,6 +104,8 @@ input::placeholder,textarea::placeholder{color:#9aa7a0}
 .sheet [contenteditable]:empty:before{content:"…";color:#b3bdb7}
 .sheet [contenteditable]:hover{background:#f7faf8}
 .sheet [contenteditable]:focus{background:#f2f7f4;box-shadow:inset 0 0 0 1px #b9cdc1}
+.sheet .check{font-size:.78rem;color:#3f4d46;border-top:1px dotted #c3cec7;margin-top:5px;padding-top:3px}
+.sheet .check .lbl{font-weight:700;text-transform:uppercase;font-size:.66rem;letter-spacing:.06em;color:#5c6b64}
 .sheet .row-tools{display:flex;gap:4px;justify-content:flex-end;margin-top:2px}
 .sheet .row-tools button{font-size:.72rem;padding:2px 6px;border-radius:6px;border:1px solid #cfd8d2;background:#fff;color:#455}
 .sheet .foot-note{margin-top:18px;padding-top:8px;border-top:1px solid #ccc;font-size:.72rem;color:#555;display:flex;justify-content:space-between;gap:10px}

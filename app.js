@@ -22,6 +22,7 @@
       vocab: 'Key vocabulary (one per line or comma separated)', prereq: 'What they already know (prerequisites)', materials: 'Materials',
       generate: 'Write the lesson plan', generateHint: 'You can change every word after it is written.',
       editDetails: 'Edit details', print: 'Print / PDF', word: 'Word file', save: 'Save',
+      autoTitle: 'Write one for me', autoSub: 'Pick a level and let the app write a complete lesson plan. Surprise me picks the topic and the lesson type.', autoLevel: 'Level', autoTopic: 'Topic', autoType: 'Lesson type', autoWrite: 'Write it', anyLevel: 'Any level', anyTopic: 'Surprise me (topic)', anyType: 'Surprise me (type)',
       addStage: '+ Add stage', rebalance: 'Fit timings to lesson length', rewrite: 'Rewrite the stages from the details',
       footNote: 'Fiche works offline and keeps every plan on this device. Use Restore backup to move to a new phone.',
       saved: 'Saved', deleted: 'Plan deleted', restored: 'Backup restored', badFile: 'That file is not a Fiche backup.',
@@ -29,7 +30,8 @@
       docKicker: 'Lesson plan', factsLevel: 'Level', factsStream: 'Stream', factsBook: 'Textbook', factsUnit: 'Unit',
       factsPage: 'Page', factsDate: 'Date', factsDuration: 'Duration', factsClass: 'Class size', factsType: 'Lesson type', factsMaterials: 'Materials',
       hObjectives: 'Objectives', hPrereq: 'Prerequisites', hTarget: 'Target language and structures', hVocab: 'Key vocabulary',
-      hCompetencies: 'Competencies targeted', hStages: 'Lesson stages', hAssessment: 'Assessment', hHomework: 'Homework', hRemarks: 'Teacher’s notes',
+      hCompetencies: 'Competencies targeted', hVocabTable: 'Key vocabulary and meaning', hText: 'Text for the lesson', hDialogue: 'Model dialogue', hProblems: 'Anticipated problems', hDiff: 'Differentiation (large class)', checkLabel: 'Check:', colWord: 'Word', colMeaning: 'Meaning', colExample: 'Example', colWrong: 'What students say', colFix: 'What to do',
+      hStages: 'Lesson stages', hAssessment: 'Assessment', hHomework: 'Homework', hRemarks: 'Teacher’s notes',
       colStage: 'Stage', colTime: 'Time', colTeacher: 'Teacher’s action', colStudents: 'Students’ action', colAids: 'Aids',
       totalOk: '{a} / {b} min', totalBad: '{a} / {b} min — check the timings', minutes: 'min',
       untitled: 'Untitled lesson', askSchool: 'School', askTeacher: 'Teacher', askYear: 'School year',
@@ -51,6 +53,7 @@
       vocab: 'المعجم الأساسي (كلمة في كل سطر أو مفصولة بفاصلة)', prereq: 'المكتسبات السابقة', materials: 'الوسائل',
       generate: 'اكتب المخطّط', generateHint: 'يمكنك تغيير كل كلمة بعد الكتابة.',
       editDetails: 'تعديل المعطيات', print: 'طباعة / PDF', word: 'ملف وورد', save: 'حفظ',
+      autoTitle: 'اكتب لي مخطّطًا', autoSub: 'اختر المستوى ويكتب التطبيق مخطّطًا كاملًا. «فاجئني» يختار الموضوع ونوع الدرس.', autoLevel: 'المستوى', autoTopic: 'الموضوع', autoType: 'نوع الدرس', autoWrite: 'اكتبه', anyLevel: 'أي مستوى', anyTopic: 'فاجئني (الموضوع)', anyType: 'فاجئني (النوع)',
       addStage: '+ إضافة مرحلة', rebalance: 'ضبط التوقيت على مدة الدرس', rewrite: 'إعادة كتابة المراحل من المعطيات',
       footNote: 'يعمل «فيش» دون إنترنت ويحفظ كل مخطّط على هذا الجهاز. استخدم الاستعادة للانتقال إلى هاتف جديد.',
       saved: 'تم الحفظ', deleted: 'تم حذف المخطّط', restored: 'تم استرجاع النسخة', badFile: 'هذا الملف ليس نسخة من فيش.',
@@ -58,7 +61,8 @@
       docKicker: 'مخطّط درس', factsLevel: 'المستوى', factsStream: 'الشعبة', factsBook: 'الكتاب', factsUnit: 'الوحدة',
       factsPage: 'الصفحة', factsDate: 'التاريخ', factsDuration: 'المدة', factsClass: 'عدد التلاميذ', factsType: 'نوع الدرس', factsMaterials: 'الوسائل',
       hObjectives: 'الأهداف', hPrereq: 'المكتسبات السابقة', hTarget: 'اللغة والبنى المستهدفة', hVocab: 'المعجم الأساسي',
-      hCompetencies: 'الكفايات المستهدفة', hStages: 'مراحل الدرس', hAssessment: 'التقويم', hHomework: 'العمل المنزلي', hRemarks: 'ملاحظات الأستاذ',
+      hCompetencies: 'الكفايات المستهدفة', hVocabTable: 'المعجم ومعانيه', hText: 'نص الدرس', hDialogue: 'الحوار النموذجي', hProblems: 'صعوبات متوقعة', hDiff: 'الفروق الفردية (قسم كبير)', checkLabel: 'تحقّق:', colWord: 'الكلمة', colMeaning: 'المعنى', colExample: 'مثال', colWrong: 'ما يقوله التلاميذ', colFix: 'ما يفعله الأستاذ',
+      hStages: 'مراحل الدرس', hAssessment: 'التقويم', hHomework: 'العمل المنزلي', hRemarks: 'ملاحظات الأستاذ',
       colStage: 'المرحلة', colTime: 'المدة', colTeacher: 'عمل الأستاذ', colStudents: 'عمل التلاميذ', colAids: 'الوسائل',
       totalOk: '{a} / {b} د', totalBad: '{a} / {b} د — راجع التوقيت', minutes: 'د',
       untitled: 'درس بدون عنوان', askSchool: 'الثانوية', askTeacher: 'الأستاذ', askYear: 'السنة الدراسية',
@@ -334,7 +338,7 @@
 
   /* ---------- rendering: list ---------- */
   function show(view) {
-    ['plans', 'builder', 'plan'].forEach(function (v) {
+    ['plans', 'builder', 'plan', 'auto'].forEach(function (v) {
       var el = document.getElementById('view-' + v);
       if (el) el.hidden = (v !== view);
     });
@@ -363,6 +367,156 @@
         '</div>';
       box.appendChild(card);
     });
+  }
+
+  /* ---------- "Write one for me": plans composed from the content bank ---------- */
+  function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function bankTopic(prefLevel, topicId) {
+    var B = window.FICHE_BANK;
+    if (!B) return null;
+    if (topicId && topicId !== 'any') {
+      var found = B.TOPICS.filter(function (t) { return t.id === topicId; })[0];
+      if (found) return found;
+    }
+    var pool = B.TOPICS.filter(function (t) { return !prefLevel || prefLevel === 'any' || t.level === prefLevel; });
+    if (!pool.length) pool = B.TOPICS;
+    var last = [];
+    try { last = JSON.parse(localStorage.getItem('fiche.lastTopics') || '[]'); } catch (e) { last = []; }
+    var fresh = pool.filter(function (t) { return last.indexOf(t.id) < 0; });
+    var chosen = pickOne(fresh.length ? fresh : pool);
+    try { localStorage.setItem('fiche.lastTopics', JSON.stringify([chosen.id].concat(last).slice(0, 3))); } catch (e) {}
+    return chosen;
+  }
+
+  function bankObjectives(topic, type) {
+    var words = topic.words.map(function (w) { return w[0]; });
+    var five = joinWords(words.slice(0, 5), 5);
+    if (type === 'vocabulary') return [
+      'By the end of the lesson, students will be able to pronounce, spell and explain the eight key words of “' + topic.title + '”, including ' + five + '.',
+      'Students will be able to use at least five of these words in correct sentences about their own life.',
+      'Students will be able to ask and answer with “' + topic.target.split(' — ')[0] + '”.'
+    ];
+    if (type === 'reading') return [
+      'By the end of the lesson, students will be able to read the text of “' + topic.title + '” and state its main idea in one sentence.',
+      'Students will be able to answer comprehension questions and justify each answer with a line from the text.',
+      'Students will be able to react to the text and give their own opinion with a reason.'
+    ];
+    if (type === 'grammar') return [
+      'By the end of the lesson, students will be able to state the rule of “' + topic.target + '” and give an example of their own.',
+      'Students will be able to use the structure correctly in the positive, negative and question forms.',
+      'Students will be able to write four true sentences about their own life with the structure.'
+    ];
+    if (type === 'functions') return [
+      'By the end of the lesson, students will be able to use “' + topic.target + '” in a short exchange.',
+      'Students will be able to choose the right expression for the situation and say it with the correct stress.',
+      'Students will be able to act out a short dialogue of their own about “' + topic.title + '”.'
+    ];
+    if (type === 'listening') return [
+      'By the end of the lesson, students will be able to understand the main idea of a short recording about “' + topic.title + '”.',
+      'Students will be able to answer detail questions while listening and say which words helped them.',
+      'Students will be able to react to what they heard in a short exchange.'
+    ];
+    if (type === 'writing') return [
+      'By the end of the lesson, students will be able to write a short, organised text about “' + topic.title + '”.',
+      'Students will be able to use the plan (introduction, body, conclusion) and the expressions “' + topic.target + '”.',
+      'Students will be able to check their own text against the correction grid.'
+    ];
+    return [
+      'By the end of the lesson, students will be able to use the language of “' + topic.title + '” to complete a short task.',
+      'Students will be able to correct their own mistakes in the review exercises.',
+      'Students will be able to say which words they still need to revise.'
+    ];
+  }
+
+  function bankStages(topic, type) {
+    var words = topic.words.map(function (w) { return w[0]; });
+    var shortTarget = topic.target.split(' \u2014 ')[0];
+    var c = { lesson: topic.title, vocab: words, vocabText: joinWords(words, 8), target: shortTarget, book: 'the textbook', unit: 'the unit', page: '', classSize: '' };
+    var tpl = (STAGES[type] || STAGES.vocabulary)(c);
+    var checks = (window.FICHE_BANK.CHECKS[type] || []);
+    tpl.forEach(function (s, i) { s.check = checks[i] || ''; });
+    // the warm-up is the topic's own hook, so two plans on different topics never open the same way
+    tpl[0].teacher = topic.hook;
+    tpl[0].students = 'Answer, guess, and give a reason for the guess. Listen to each other and add ideas.';
+    tpl[0].aids = 'Board, marker';
+    if (type === 'vocabulary') {
+      tpl[1].teacher = 'Present the eight words one at a time: ' + topic.words.map(function (w) { return w[0] + ' (' + w[1] + ')'; }).join('; ') + '. For each one: show the picture, say it twice, mark the stress, give the example, write it on the board.';
+      tpl[1].students = 'Repeat each word after the teacher, copy it with its meaning, and match it to the picture. Ask about any word they do not understand.';
+    } else if (type === 'functions') {
+      tpl[1].teacher = 'Present this model dialogue, then read it again with a student:\n' + topic.dialogue.join('\n') + '\nFocus on “' + topic.target + '”: meaning, form and stress. Drill it chorally, then in pairs.';
+      tpl[1].aids = 'Board, model dialogue on the board';
+    } else if (type === 'grammar') {
+      tpl[0].teacher = topic.hook + ' Then put two examples of “' + topic.target + '” on the board and ask what changes between them.';
+    } else if (type === 'reading') {
+      tpl[2].teacher = 'First reading: the class reads the text of “' + topic.title + '” silently for the main idea, then answers one question on the board (what is the text about?). Second reading: the comprehension questions, worked in pairs. Every answer must be justified with a line from the text.';
+    } else if (type === 'listening') {
+      tpl[2].teacher = 'Play the recording of “' + topic.title + '” once for the general idea, with one question on the board. Play it again for the detail questions. Pause after the difficult parts and ask what word they heard.';
+    } else if (type === 'writing') {
+      tpl[0].teacher = topic.hook + ' Then show the model text and ask the class to find how it is built.';
+    }
+    return tpl;
+  }
+
+  function bankAssessment(topic, type) {
+    var five = joinWords(topic.words.slice(0, 5).map(function (w) { return w[0]; }), 5);
+    if (type === 'reading') return 'Closing check on paper, five items: the main idea in one sentence, three comprehension questions taken from the lesson, and one line quoted as proof. Three out of five means the objectives are met.';
+    if (type === 'listening') return 'Closing check on paper, five items: the main idea, three detail questions and one word that helped. Three out of five means the objectives are met.';
+    if (type === 'writing') return 'Closing check: the text itself, marked with the grid on the board (plan respected, useful expressions, linking words, spelling). Two texts are read aloud as models.';
+    if (type === 'grammar') return 'Closing check on paper, five items: two transformations, one negative, one question, one sentence of their own with “' + topic.target + '”. Three out of five means the objectives are met.';
+    if (type === 'functions') return 'Closing check: each pair performs once. The teacher marks on a slip whether both expressions were used correctly and with the right stress.';
+    return 'Closing check: dictation of five words (' + five + '), then one sentence with each of two of them. Three out of five means the objectives are met.';
+  }
+
+  function bankHomework(topic, type) {
+    if (type === 'reading') return 'Write five lines answering: what did you learn from “' + topic.title + '”, and do you agree with it?';
+    if (type === 'listening') return 'Write five sentences about what the speakers said, using three words from the lesson.';
+    if (type === 'writing') return 'Rewrite the text at home with the corrections and hand it in next session.';
+    if (type === 'grammar') return 'Write six sentences with “' + topic.target + '” about your family, and bring them next session.';
+    if (type === 'functions') return 'Write a six-line dialogue using at least four of the expressions of the lesson.';
+    if (type === 'review') return 'Finish the review exercises and revise the three words that were difficult today.';
+    return 'Write a paragraph of five lines using at least six of the words of “' + topic.title + '”.';
+  }
+
+  function bankMaterials(type) {
+    var m = { vocabulary: 'Board, pictures of the eight words, textbook', reading: 'Board, textbook, notebooks',
+      grammar: 'Board, textbook, notebooks', functions: 'Board, situation cards, textbook',
+      listening: 'Board, the recording if the book has one', writing: 'Board, notebooks', review: 'Board, textbook, paper' };
+    return m[type] || 'Board, textbook';
+  }
+
+  function buildBankPlan(opts) {
+    var topic = bankTopic(opts.level, opts.topic);
+    var type = (!opts.type || opts.type === 'any') ? pickOne(['vocabulary', 'reading', 'grammar', 'functions', 'writing', 'review']) : opts.type;
+    var draft = {};
+    try { draft = JSON.parse(localStorage.getItem(LS_DRAFT) || '{}'); } catch (e) { draft = {}; }
+    var duration = Math.max(20, Math.min(180, Number(opts.duration) || 55));
+    var details = {
+      school: draft.school || '', teacher: draft.teacher || '', year: draft.year || '',
+      date: todayISO(), level: (opts.level && opts.level !== 'any') ? opts.level : topic.level,
+      stream: '', textbook: '', unit: '', page: '',
+      classSize: opts.classSize || draft.classSize || '', duration: String(duration), type: type,
+      lesson: topic.title, objectives: '', target: topic.target,
+      vocab: topic.words.map(function (w) { return w[0]; }).join(', '),
+      prereq: '', materials: bankMaterials(type)
+    };
+    var plan = buildPlan(details);
+    plan.auto = true;
+    plan.topicId = topic.id;
+    plan.objectives = bankObjectives(topic, type);
+    plan.stages = bankStages(topic, type).map(function (s) {
+      return { id: uid(), name: s.name, minutes: 0, teacher: s.teacher, students: s.students, aids: s.aids, check: s.check };
+    });
+    var mins = allocate(plan.stages.map(function (s, i) { return [9, 20, 27, 24, 12, 5][i] || 10; }), duration);
+    plan.stages.forEach(function (s, i) { s.minutes = mins[i]; });
+    plan.vocabTable = topic.words;
+    plan.problems = topic.errors.concat((window.FICHE_BANK.TYPE_ERRORS[type] || []));
+    plan.differentiation = (window.FICHE_BANK.DIFFS[type] || []).slice();
+    if (type === 'reading') plan.textBlock = topic.text;
+    if (type === 'functions') plan.dialogueBlock = topic.dialogue;
+    plan.assessment = bankAssessment(topic, type);
+    plan.homework = bankHomework(topic, type);
+    return plan;
   }
 
   /* ---------- rendering: sheet ---------- */
@@ -431,6 +585,21 @@
     });
     h += '</ul></section>';
 
+    if (plan.vocabTable && plan.vocabTable.length) {
+      h += '<section><h3>' + esc(t('hVocabTable')) + '</h3><table><thead><tr><th>' + esc(t('colWord')) + '</th><th>' + esc(t('colMeaning')) + '</th><th>' + esc(t('colExample')) + '</th></tr></thead><tbody>';
+      plan.vocabTable.forEach(function (w) {
+        h += '<tr><td class="stage-name">' + esc(w[0]) + '</td><td>' + esc(w[1]) + '</td><td>' + esc(w[2]) + '</td></tr>';
+      });
+      h += '</tbody></table></section>';
+    }
+
+    if (plan.textBlock) {
+      h += '<section><h3>' + esc(t('hText')) + '</h3><p class="line">' + esc(plan.textBlock) + '</p></section>';
+    }
+    if (plan.dialogueBlock) {
+      h += '<section><h3>' + esc(t('hDialogue')) + '</h3><p class="line">' + esc(plan.dialogueBlock.join('\n')) + '</p></section>';
+    }
+
     h += '<section><h3>' + esc(t('hStages')) + '</h3><table><thead><tr>' +
       '<th>' + esc(t('colStage')) + '</th><th>' + esc(t('colTime')) + '</th><th>' + esc(t('colTeacher')) + '</th><th>' + esc(t('colStudents')) + '</th><th>' + esc(t('colAids')) + '</th>' +
       '</tr></thead><tbody>';
@@ -439,12 +608,27 @@
         '<td class="stage-name" data-label="' + esc(t('colStage')) + '" contenteditable="true" data-edit="stage:' + s.id + ':name">' + esc(s.name) + '</td>' +
         '<td class="time" data-label="' + esc(t('colTime')) + '"><span contenteditable="true" inputmode="numeric" data-edit="stage:' + s.id + ':minutes">' + esc(s.minutes) + '</span> ' + esc(t('minutes')) +
         '<span class="row-tools no-print"><button data-act="delStage" data-id="' + s.id + '" type="button" title="' + esc(t('deleteRow')) + '">✕</button></span></td>' +
-        '<td data-label="' + esc(t('colTeacher')) + '" contenteditable="true" data-edit="stage:' + s.id + ':teacher">' + esc(s.teacher) + '</td>' +
+        '<td data-label="' + esc(t('colTeacher')) + '"><div contenteditable="true" data-edit="stage:' + s.id + ':teacher">' + esc(s.teacher) + '</div>' + (s.check ? '<div class="check"><span class="lbl">' + esc(t('checkLabel')) + '</span> <span contenteditable="true" data-edit="stage:' + s.id + ':check">' + esc(s.check) + '</span></div>' : '') + '</td>' +
         '<td data-label="' + esc(t('colStudents')) + '" contenteditable="true" data-edit="stage:' + s.id + ':students">' + esc(s.students) + '</td>' +
         '<td data-label="' + esc(t('colAids')) + '" contenteditable="true" data-edit="stage:' + s.id + ':aids">' + esc(s.aids) + '</td>' +
         '</tr>';
     });
     h += '</tbody></table></section>';
+
+    if (plan.problems && plan.problems.length) {
+      h += '<section><h3>' + esc(t('hProblems')) + '</h3><table><thead><tr><th>' + esc(t('colWrong')) + '</th><th>' + esc(t('colFix')) + '</th></tr></thead><tbody>';
+      plan.problems.forEach(function (p) {
+        h += '<tr><td>' + esc(p[0]) + '</td><td>' + esc(p[1]) + '</td></tr>';
+      });
+      h += '</tbody></table></section>';
+    }
+    if (plan.differentiation && plan.differentiation.length) {
+      h += '<section><h3>' + esc(t('hDiff')) + '</h3><ul>';
+      plan.differentiation.forEach(function (o, i) {
+        h += '<li contenteditable="true" data-edit="differentiation.' + i + '">' + esc(o) + '</li>';
+      });
+      h += '</ul></section>';
+    }
 
     h += '<section><h3>' + esc(t('hAssessment')) + '</h3><p class="line" contenteditable="true" data-edit="assessment">' + esc(plan.assessment) + '</p></section>';
     h += '<section><h3>' + esc(t('hHomework')) + '</h3><p class="line" contenteditable="true" data-edit="homework">' + esc(plan.homework) + '</p></section>';
@@ -658,6 +842,21 @@
     $('#builderBack').addEventListener('click', function () { show('plans'); renderList(); });
     $('#planBack').addEventListener('click', function () { persist(true); current = null; show('plans'); renderList(); });
     $('#langBtn').addEventListener('click', function () { applyLang(lang === 'ar' ? 'en' : 'ar'); });
+
+    $('#autoBtn').addEventListener('click', function () { show('auto'); });
+    $('#autoFromBuilder').addEventListener('click', function () { show('auto'); });
+    $('#autoFromForm').addEventListener('click', function () { show('builder'); });
+    $('#autoBack').addEventListener('click', function () { show('plans'); renderList(); });
+    $('#autoForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(e.target);
+      var opts = { level: (fd.get('level') || 'any').toString(), topic: (fd.get('topic') || 'any').toString(), type: (fd.get('type') || 'any').toString(), duration: (fd.get('duration') || '55').toString(), classSize: (fd.get('classSize') || '').toString() };
+      var plan = buildBankPlan(opts);
+      plans.push(plan);
+      persist(true);
+      openPlan(plan);
+      toast(t('saved'));
+    });
 
     $('#planForm').addEventListener('submit', function (e) {
       e.preventDefault();
