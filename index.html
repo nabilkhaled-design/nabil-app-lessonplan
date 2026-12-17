@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiche — Lesson Plan Builder</title>
+<meta name="description" content="Build a complete Moroccan competency-based lesson plan from a short form. Works offline, no account.">
+<meta name="theme-color" content="#1f5c46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <button class="brand" id="brandBtn" type="button" aria-label="Home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5"/><path d="M9 12h7M9 15.5h7M9 8.5h2"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong data-i18n="appName">Fiche</strong><small data-i18n="appTag">Lesson plans for Moroccan classrooms</small></span>
+    </button>
+    <div class="top-actions">
+      <button class="ghost" id="langBtn" type="button" aria-label="Switch language"><span id="langLabel">العربية</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- PLANS LIST -->
+  <section id="view-plans" class="view" hidden>
+    <div class="lede">
+      <h1 data-i18n="plansTitle">Your lesson plans</h1>
+      <p data-i18n="plansSub">Everything is saved on this device. Nothing leaves your phone.</p>
+    </div>
+    <div class="row-actions">
+      <button class="primary" id="newPlanBtn" type="button" data-i18n="newPlan">New lesson plan</button>
+      <button class="ghost" id="importBtn" type="button" data-i18n="restore">Restore backup</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <div id="planList" class="plan-list"></div>
+    <p class="empty" id="emptyList" data-i18n="emptyList" hidden>No plans yet. Tap “New lesson plan” and fill the form once; the plan is written for you.</p>
+  </section>
+
+  <!-- BUILDER -->
+  <section id="view-builder" class="view" hidden>
+    <button class="back" id="builderBack" type="button" data-i18n="back">← Back</button>
+    <div class="lede">
+      <h1 data-i18n="builderTitle">New lesson plan</h1>
+      <p data-i18n="builderSub">Fill what you know. Leave the rest blank and the app will ask inside the plan.</p>
+    </div>
+
+    <form id="planForm" class="form" autocomplete="off">
+      <fieldset class="card">
+        <legend data-i18n="secIdentity">Class and paper</legend>
+        <div class="grid">
+          <label class="f"><span data-i18n="school">School</span><input name="school" placeholder="Lycée Omar Ibn Abdelaziz" ></label>
+          <label class="f"><span data-i18n="teacher">Teacher</span><input name="teacher" placeholder="Mr. Nabil Rkiki"></label>
+          <label class="f"><span data-i18n="year">School year</span><input name="year" placeholder="2026 / 2027"></label>
+          <label class="f"><span data-i18n="date">Date</span><input name="date" type="date"></label>
+          <label class="f"><span data-i18n="level">Level</span>
+            <select name="level">
+              <option value="Common Core">Common Core</option>
+              <option value="1st Bac">1st Bac</option>
+              <option value="2nd Bac">2nd Bac</option>
+              <option value="Tronc commun">Tronc commun</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="f"><span data-i18n="stream">Stream / section</span><input name="stream" placeholder="Letters and Human Sciences"></label>
+          <label class="f"><span data-i18n="textbook">Textbook</span>
+            <select name="textbook">
+              <option value="Gateway to English 2">Gateway to English 2</option>
+              <option value="Gateway to English 1">Gateway to English 1</option>
+              <option value="Outlook">Outlook</option>
+              <option value="Ticket to English 2">Ticket to English 2</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="f"><span data-i18n="unit">Unit</span><input name="unit" placeholder="Unit 3"></label>
+          <label class="f"><span data-i18n="page">Book page (optional)</span><input name="page" placeholder="p. 44"></label>
+          <label class="f"><span data-i18n="classSize">Class size</span><input name="classSize" type="number" min="1" max="80" inputmode="numeric" placeholder="43"></label>
+          <label class="f"><span data-i18n="duration">Lesson length (minutes)</span><input name="duration" type="number" min="20" max="180" step="5" inputmode="numeric" value="55"></label>
+          <label class="f"><span data-i18n="type">Lesson type</span>
+            <select name="type">
+              <option value="vocabulary" data-i18n-opt="tVocabulary">Vocabulary</option>
+              <option value="reading" data-i18n-opt="tReading">Reading</option>
+              <option value="grammar" data-i18n-opt="tGrammar">Grammar</option>
+              <option value="functions" data-i18n-opt="tFunctions">Functions / speaking</option>
+              <option value="listening" data-i18n-opt="tListening">Listening</option>
+              <option value="writing" data-i18n-opt="tWriting">Writing</option>
+              <option value="review" data-i18n-opt="tReview">Review / practice</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend data-i18n="secLesson">The lesson</legend>
+        <label class="f"><span data-i18n="lessonTitle">Lesson title</span><input name="lesson" placeholder="Our Shopping Habits"></label>
+        <label class="f"><span data-i18n="objectives">Objectives (one per line, optional)</span><textarea name="objectives" rows="3" placeholder=""></textarea></label>
+        <label class="f"><span data-i18n="target">Target language and structures</span><textarea name="target" rows="2" placeholder="I am interested in ... because ..."></textarea></label>
+        <label class="f"><span data-i18n="vocab">Key vocabulary (one per line or comma separated)</span><textarea name="vocab" rows="3" placeholder=""></textarea></label>
+        <label class="f"><span data-i18n="prereq">What they already know (prerequisites)</span><textarea name="prereq" rows="2" placeholder=""></textarea></label>
+        <label class="f"><span data-i18n="materials">Materials</span><input name="materials" placeholder="Board, textbook, pictures, handouts"></label>
+      </fieldset>
+
+      <div class="form-foot">
+        <button class="primary big" type="submit" data-i18n="generate">Write the lesson plan</button>
+        <p class="hint" data-i18n="generateHint">You can change every word after it is written.</p>
+      </div>
+    </form>
+  </section>
+
+  <!-- PLAN -->
+  <section id="view-plan" class="view" hidden>
+    <div class="plan-bar no-print">
+      <button class="back" id="planBack" type="button" data-i18n="back">← Back</button>
+      <div class="bar-actions">
+        <span class="total" id="totalChip" aria-live="polite"></span>
+        <button class="ghost" id="editDetailsBtn" type="button" data-i18n="editDetails">Edit details</button>
+        <button class="ghost" id="printBtn" type="button" data-i18n="print">Print / PDF</button>
+        <button class="ghost" id="wordBtn" type="button" data-i18n="word">Word file</button>
+        <button class="primary" id="saveBtn" type="button" data-i18n="save">Save</button>
+      </div>
+    </div>
+    <div class="stage-tools no-print" id="stageTools" hidden>
+      <button class="ghost small" id="addStageBtn" type="button" data-i18n="addStage">+ Add stage</button>
+      <button class="ghost small" id="rebalanceBtn" type="button" data-i18n="rebalance">Fit timings to lesson length</button>
+      <button class="ghost small" id="rewriteBtn" type="button" data-i18n="rewrite">Rewrite the stages from the details</button>
+    </div>
+    <article class="sheet" id="sheet" dir="ltr" lang="en"></article>
+  </section>
+</main>
+
+<footer class="foot no-print">
+  <div class="wrap">
+    <p data-i18n="footNote">Fiche works offline and keeps every plan on this device. Use Restore backup to move to a new phone.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
