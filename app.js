@@ -21,6 +21,7 @@
       lessonTitle: 'Lesson title', objectives: 'Objectives (one per line, optional)', target: 'Target language and structures',
       vocab: 'Key vocabulary (one per line or comma separated)', prereq: 'What they already know (prerequisites)', materials: 'Materials',
       generate: 'Write the lesson plan', generateHint: 'You can change every word after it is written.',
+      showSim: 'Simulation', showPlan: 'Lesson plan', simKicker: 'Lesson simulation', simNote: 'How the lesson runs, line by line. Read the left column aloud; the right column is what you expect back.', simSay: 'Teacher says', simExpect: 'Students answer', simChip: 'Simulation',
       editDetails: 'Edit details', print: 'Print / PDF', word: 'Word file', save: 'Save',
       autoTitle: 'Write one for me', autoSub: 'Pick a level and let the app write a complete lesson plan. Surprise me picks the topic and the lesson type.', autoLevel: 'Level', autoTopic: 'Topic', autoType: 'Lesson type', autoWrite: 'Write it', anyLevel: 'Any level', anyTopic: 'Surprise me (topic)', anyType: 'Surprise me (type)',
       addStage: '+ Add stage', rebalance: 'Fit timings to lesson length', rewrite: 'Rewrite the stages from the details',
@@ -52,6 +53,7 @@
       lessonTitle: 'عنوان الدرس', objectives: 'الأهداف (هدف في كل سطر، اختياري)', target: 'اللغة والبنى المستهدفة',
       vocab: 'المعجم الأساسي (كلمة في كل سطر أو مفصولة بفاصلة)', prereq: 'المكتسبات السابقة', materials: 'الوسائل',
       generate: 'اكتب المخطّط', generateHint: 'يمكنك تغيير كل كلمة بعد الكتابة.',
+      showSim: 'محاكاة الدرس', showPlan: 'مخطّط الدرس', simKicker: 'محاكاة الدرس', simNote: 'سير الدرس سطرًا بسطر. اقرأ العمود الأول بصوت عالٍ، والثاني هو ما تنتظره من التلاميذ.', simSay: 'يقول الأستاذ', simExpect: 'يجيب التلاميذ', simChip: 'محاكاة',
       editDetails: 'تعديل المعطيات', print: 'طباعة / PDF', word: 'ملف وورد', save: 'حفظ',
       autoTitle: 'اكتب لي مخطّطًا', autoSub: 'اختر المستوى ويكتب التطبيق مخطّطًا كاملًا. «فاجئني» يختار الموضوع ونوع الدرس.', autoLevel: 'المستوى', autoTopic: 'الموضوع', autoType: 'نوع الدرس', autoWrite: 'اكتبه', anyLevel: 'أي مستوى', anyTopic: 'فاجئني (الموضوع)', anyType: 'فاجئني (النوع)',
       addStage: '+ إضافة مرحلة', rebalance: 'ضبط التوقيت على مدة الدرس', rewrite: 'إعادة كتابة المراحل من المعطيات',
@@ -74,6 +76,7 @@
   var lang = 'en';
   var plans = [];
   var current = null; // plan being viewed/edited
+  var viewMode = 'plan'; // 'plan' | 'sim'
   var saveTimer = null;
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -519,6 +522,101 @@
     return plan;
   }
 
+  /* ---------- lesson simulation: the plan played out, line by line ---------- */
+  function wordsOf(plan) {
+    if (plan.vocabTable && plan.vocabTable.length) return plan.vocabTable.map(function (w) { return w[0]; });
+    return splitList((plan.details || {}).vocab);
+  }
+  function stageKind(name) {
+    var n = (name || '').toLowerCase();
+    if (n.indexOf('warm') === 0 || n.indexOf('warm-up') > -1) return 'warm';
+    if (n.indexOf('presentation') > -1 || n.indexOf('pre-reading') > -1 || n.indexOf('pre-listening') > -1 || n.indexOf('recall') > -1) return 'present';
+    if (n.indexOf('guided') > -1 || n.indexOf('while') > -1 || n.indexOf('practice') > -1) return 'guided';
+    if (n.indexOf('production') > -1 || n.indexOf('post') > -1) return 'prod';
+    if (n.indexOf('assessment') > -1) return 'assess';
+    if (n.indexOf('homework') > -1) return 'home';
+    return 'guided';
+  }
+
+  function buildSimulation(plan) {
+    var d = plan.details || {};
+    var words = wordsOf(plan);
+    var four = words.slice(0, 4);
+    var target = d.target || '';
+    var lesson = d.lesson || 'the lesson';
+    var stages = plan.stages.map(function (s, idx) {
+      var kind = stageKind(s.name);
+      var lines = [];
+      if (kind === 'warm') {
+        lines.push({ say: 'Good morning. Sit down, please. Look at the board. What can you see?', expect: 'Students look and answer: a picture / a bag / a receipt.', check: '' });
+        lines.push({ say: 'Yes. Today we are going to talk about ' + lesson.toLowerCase() + '. Who can tell me one word about this?', expect: 'Two or three students give a word; the teacher writes the useful ones on the board.', check: 'If nobody answers in ten seconds, give one example yourself and ask for a second.' });
+      } else if (kind === 'present') {
+        (four.length ? four : ['the first word']).forEach(function (w) {
+          lines.push({ say: 'Look at this picture. What is this? … Yes, this is ' + w + '. Listen: ' + w + '. Repeat: ' + w + '.', expect: 'The class repeats the word; one student gives a sentence if they can.', check: '' });
+        });
+        lines.push({ say: 'Copy the four words in your notebook with the meaning. You have one minute.', expect: 'Students copy; some ask "how do you spell it?".', check: 'Point at two pictures at random and ask the class to say the word.' });
+        if (target) lines.push({ say: 'Now listen to this sentence: “' + target.split(' — ')[0] + '”. What do you notice?', expect: 'Students notice the form and try to repeat the sentence.', check: '' });
+      } else if (kind === 'guided') {
+        lines.push({ say: 'Open your book at the exercise. Read the example, please.', expect: 'One student reads the example aloud.', check: '' });
+        lines.push({ say: 'Do the first one with me. … Good. Now work in pairs. You have five minutes.', expect: 'Pairs work; the teacher walks round and helps.', check: 'Look at three notebooks. If two pairs have the same wrong answer, stop the class and correct it on the board.' });
+        lines.push({ say: 'Time is up. Who wants to give the answer for number two?', expect: 'A student answers; the others correct or agree.', check: '' });
+      } else if (kind === 'prod') {
+        lines.push({ say: 'Now work with your partner. Use ' + (words.length ? joinWords(words.slice(0, 5), 5) : 'the new words') + '. Write five sentences about your own life.', expect: 'Pairs write; weaker students ask for a word.', check: 'Walk round. A pair that has written nothing after one minute needs a first sentence given to them.' });
+        lines.push({ say: 'Who wants to read one sentence? … Thank you. Any question about the words?', expect: 'Two or three pairs read; the class listens.', check: '' });
+      } else if (kind === 'assess') {
+        lines.push({ say: 'Take a small paper. I will dictate five words. Ready?', expect: 'Students take paper and write.', check: '' });
+        lines.push({ say: 'Number one: … Number two: … (five words). Now open your notebook and check your spelling.', expect: 'Students check and correct their own paper.', check: 'Collect the papers. Three out of five or more means the objectives are met; below that, revise the words next session.' });
+      } else {
+        lines.push({ say: 'For next time: write a short paragraph using at least five of the words we learned today. Any question?', expect: 'Students write the homework in their notebooks; one or two ask a question.', check: 'Ask one student to repeat the task in their own words before the bell.' });
+        lines.push({ say: 'That is all for today. Thank you. See you next session.', expect: 'Students pack their things and leave quietly.', check: '' });
+      }
+      return { id: s.id, name: s.name, minutes: s.minutes, lines: lines };
+    });
+    return { generated: Date.now(), stages: stages };
+  }
+
+  function simFor(plan) {
+    if (!plan.simulation || !plan.simulation.stages || !plan.simulation.stages.length) plan.simulation = buildSimulation(plan);
+    return plan.simulation;
+  }
+
+  function renderSimulation(plan) {
+    var d = plan.details || {};
+    var sim = simFor(plan);
+    var sheet = $('#sheet');
+    var h = '';
+    h += '<div class="doc-head">';
+    h += '<div><div class="school">' + esc(d.school || '') + '</div>';
+    h += '<div class="sub">' + esc(t('teacher')) + ': ' + esc(d.teacher || '') + '</div></div>';
+    h += '<div class="sub" style="text-align:end">' + esc(t('year')) + ': ' + esc(d.year || '') + '</div>';
+    h += '</div>';
+    h += '<div class="doc-title"><div class="kicker">' + esc(t('simKicker')) + '</div><h2>' + esc(d.lesson || t('untitled')) + '</h2></div>';
+    h += '<div class="facts">' +
+      '<div><b>' + esc(t('factsLevel')) + ':</b> ' + esc([d.level, d.stream].filter(Boolean).join(' — ')) + '</div>' +
+      '<div><b>' + esc(t('factsDuration')) + ':</b> ' + esc((Number(d.duration) || 55) + ' ' + t('minutes')) + '</div>' +
+      '<div><b>' + esc(t('factsDate')) + ':</b> ' + esc(d.date ? niceDate(d.date) : '') + '</div>' +
+      '<div><b>' + esc(t('factsClass')) + ':</b> ' + esc(d.classSize || '') + '</div>' +
+      '</div>';
+    h += '<p class="line simnote">' + esc(t('simNote')) + '</p>';
+    sim.stages.forEach(function (st, i) {
+      h += '<section class="simstage"><h3>' + esc((i + 1) + '. ' + st.name) + ' — ' + esc(st.minutes) + ' ' + esc(t('minutes')) + '</h3>';
+      h += '<table class="simtable"><thead><tr><th>' + esc(t('simSay')) + '</th><th>' + esc(t('simExpect')) + '</th></tr></thead><tbody>';
+      st.lines.forEach(function (ln, j) {
+        h += '<tr><td contenteditable="true" data-edit="sim:' + st.id + ':' + j + ':say">' + esc(ln.say) + '</td>' +
+             '<td contenteditable="true" data-edit="sim:' + st.id + ':' + j + ':expect">' + esc(ln.expect) + '</td></tr>';
+        if (ln.check) {
+          h += '<tr class="checkrow"><td colspan="2"><span class="lbl">' + esc(t('checkLabel')) + '</span> <span contenteditable="true" data-edit="sim:' + st.id + ':' + j + ':check">' + esc(ln.check) + '</span></td></tr>';
+        }
+      });
+      h += '</tbody></table></section>';
+    });
+    h += '<div class="foot-note"><span>' + esc([d.school, d.teacher].filter(Boolean).join(' · ')) + '</span><span>' + esc(totalMinutes(plan)) + ' / ' + esc(Number(d.duration) || 55) + ' ' + esc(t('minutes')) + '</span></div>';
+    sheet.innerHTML = h;
+    var chip = $('#totalChip');
+    chip.textContent = t('simChip');
+    chip.className = 'total';
+  }
+
   /* ---------- rendering: sheet ---------- */
   function facts(plan) {
     var d = plan.details || {};
@@ -543,6 +641,7 @@
   }
 
   function renderSheet(plan) {
+    if (viewMode === 'sim') { renderSimulation(plan); return; }
     var d = plan.details || {};
     var sheet = $('#sheet');
     var total = totalMinutes(plan);
@@ -645,6 +744,7 @@
   /* ---------- plan actions ---------- */
   function openPlan(plan) {
     current = plan;
+    viewMode = 'plan';
     show('plan');
     $('#stageTools').hidden = false;
     renderSheet(plan);
@@ -705,6 +805,18 @@
     var path = el.getAttribute('data-edit');
     if (!path) return;
     var value = el.innerText.replace(/\u00a0/g, ' ').replace(/\n+$/, '');
+    if (path.indexOf('sim:') === 0) {
+      var sp = path.split(':');
+      var sim = simFor(current);
+      var stg = sim.stages.filter(function (x) { return x.id === sp[1]; })[0];
+      if (!stg) return;
+      var ln = stg.lines[Number(sp[2])];
+      if (!ln) return;
+      ln[sp[3]] = value;
+      current.updated = Date.now();
+      scheduleSave();
+      return;
+    }
     if (path.indexOf('stage:') === 0) {
       var parts = path.split(':');
       var st = stageById(current, parts[1]);
@@ -829,7 +941,8 @@
     $('#langLabel').textContent = lang === 'ar' ? 'English' : 'العربية';
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $$('[data-i18n-opt]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n-opt')); });
-    if (current) renderSheet(current);
+    if (current) { renderSheet(current); }
+    var sb = document.getElementById('simBtn'); if (sb) sb.textContent = viewMode === 'sim' ? t('showPlan') : t('showSim');
     renderList();
   }
 
@@ -930,6 +1043,14 @@
       current.competencies = fresh.competencies;
       renderSheet(current);
       scheduleSave();
+    });
+    $('#simBtn').addEventListener('click', function () {
+      if (!current) return;
+      viewMode = viewMode === 'sim' ? 'plan' : 'sim';
+      if (viewMode === 'sim') { simFor(current); current.updated = Date.now(); scheduleSave(); }
+      $('#simBtn').textContent = viewMode === 'sim' ? t('showPlan') : t('showSim');
+      $('#stageTools').hidden = viewMode === 'sim';
+      renderSheet(current);
     });
     $('#printBtn').addEventListener('click', function () { window.print(); });
     $('#wordBtn').addEventListener('click', exportWord);

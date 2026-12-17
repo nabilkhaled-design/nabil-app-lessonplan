@@ -108,6 +108,13 @@ input::placeholder,textarea::placeholder{color:#9aa7a0}
 .sheet .check .lbl{font-weight:700;text-transform:uppercase;font-size:.66rem;letter-spacing:.06em;color:#5c6b64}
 .sheet .row-tools{display:flex;gap:4px;justify-content:flex-end;margin-top:2px}
 .sheet .row-tools button{font-size:.72rem;padding:2px 6px;border-radius:6px;border:1px solid #cfd8d2;background:#fff;color:#455}
+.sheet .simnote{font-size:.82rem;color:#4a5a52;margin:0 0 12px}
+.sheet .simstage{margin-bottom:14px}
+.sheet .simstage h3{margin-top:12px}
+.sheet .simtable td{font-size:.86rem}
+.sheet .simtable td:first-child{width:52%}
+.sheet .checkrow td{background:#f3f7f4;font-size:.78rem}
+.sheet .checkrow .lbl{font-weight:700;text-transform:uppercase;font-size:.66rem;letter-spacing:.06em;color:#5c6b64}
 .sheet .foot-note{margin-top:18px;padding-top:8px;border-top:1px solid #ccc;font-size:.72rem;color:#555;display:flex;justify-content:space-between;gap:10px}
 
 /* footer + toast */
