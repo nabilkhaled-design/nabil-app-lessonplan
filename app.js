@@ -353,8 +353,8 @@
       card.innerHTML =
         '<div class="pc-main">' +
           '<h3>' + esc(d.lesson || t('untitled')) + '</h3>' +
-          '<div class="pc-meta">' + esc([d.level, d.stream].filter(Boolean).join(' · ')) + '</div>' +
-          '<div class="pc-meta">' + esc([d.unit, d.date ? niceDate(d.date) : ''].filter(Boolean).join(' · ')) + '</div>' +
+          '<div class="pc-meta">' + [d.level, d.stream].filter(Boolean).map(function (x) { return '<bdi>' + esc(x) + '</bdi>'; }).join(' · ') + '</div>' +
+          '<div class="pc-meta">' + [d.unit, d.date ? niceDate(d.date) : ''].filter(Boolean).map(function (x) { return '<bdi>' + esc(x) + '</bdi>'; }).join(' · ') + '</div>' +
           '<button class="pc-open" data-act="open" data-id="' + p.id + '">' + esc(t('open')) + ' →</button>' +
         '</div>' +
         '<div class="pc-tools">' +
