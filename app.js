@@ -492,7 +492,7 @@
     try { draft = JSON.parse(localStorage.getItem(LS_DRAFT) || '{}'); } catch (e) { draft = {}; }
     var duration = Math.max(20, Math.min(180, Number(opts.duration) || 55));
     var details = {
-      school: draft.school || '', teacher: draft.teacher || '', year: draft.year || '',
+      school: opts.school || draft.school || '', teacher: opts.teacher || draft.teacher || '', year: draft.year || '',
       date: todayISO(), level: (opts.level && opts.level !== 'any') ? opts.level : topic.level,
       stream: '', textbook: '', unit: '', page: '',
       classSize: opts.classSize || draft.classSize || '', duration: String(duration), type: type,
@@ -850,7 +850,14 @@
     $('#autoForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var fd = new FormData(e.target);
-      var opts = { level: (fd.get('level') || 'any').toString(), topic: (fd.get('topic') || 'any').toString(), type: (fd.get('type') || 'any').toString(), duration: (fd.get('duration') || '55').toString(), classSize: (fd.get('classSize') || '').toString() };
+      var opts = { level: (fd.get('level') || 'any').toString(), topic: (fd.get('topic') || 'any').toString(), type: (fd.get('type') || 'any').toString(), duration: (fd.get('duration') || '55').toString(), classSize: (fd.get('classSize') || '').toString(), school: (fd.get('school') || '').toString().trim(), teacher: (fd.get('teacher') || '').toString().trim() };
+      try {
+        var d = JSON.parse(localStorage.getItem(LS_DRAFT) || '{}');
+        d.school = opts.school || d.school || '';
+        d.teacher = opts.teacher || d.teacher || '';
+        d.classSize = opts.classSize || d.classSize || '';
+        localStorage.setItem(LS_DRAFT, JSON.stringify(d));
+      } catch (err) {}
       var plan = buildBankPlan(opts);
       plans.push(plan);
       persist(true);
