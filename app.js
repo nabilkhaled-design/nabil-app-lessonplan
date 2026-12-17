@@ -548,7 +548,7 @@
       var kind = stageKind(s.name);
       var lines = [];
       if (kind === 'warm') {
-        lines.push({ say: 'Good morning. Sit down, please. Look at the board. What can you see?', expect: 'Students look and answer: a picture / a bag / a receipt.', check: '' });
+        lines.push({ say: 'Good morning. Sit down, please. Look at the board. What can you see?', expect: 'Students look and answer with what they see: a photo, a word, a question.', check: '' });
         lines.push({ say: 'Yes. Today we are going to talk about ' + lesson.toLowerCase() + '. Who can tell me one word about this?', expect: 'Two or three students give a word; the teacher writes the useful ones on the board.', check: 'If nobody answers in ten seconds, give one example yourself and ask for a second.' });
       } else if (kind === 'present') {
         (four.length ? four : ['the first word']).forEach(function (w) {
