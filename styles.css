@@ -114,6 +114,12 @@ input::placeholder,textarea::placeholder{color:#9aa7a0}
 
 /* phone: stages as stacked cards */
 @media screen and (max-width:719px){
+  .plan-bar{gap:8px}
+  .plan-bar .bar-actions{gap:6px}
+  .plan-bar .ghost{padding:8px 11px;font-size:.86rem}
+  .plan-bar .primary{padding:9px 14px;font-size:.9rem}
+  .total{font-size:.78rem;padding:5px 9px}
+  .sheet .facts{grid-template-columns:1fr;gap:3px}
   .sheet table,.sheet thead,.sheet tbody,.sheet tr,.sheet td{display:block;width:auto}
   .sheet thead{display:none}
   .sheet tr{border:1px solid #9aa39d;border-radius:8px;margin:0 0 8px;padding:6px 8px}
